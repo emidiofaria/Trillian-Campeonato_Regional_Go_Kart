@@ -1,7 +1,7 @@
 # AGENTS.md — Project Context
 
 You are building the official website for "Kart Cup 2026", a friends' rental-kart
-championship (pilots: Emídio, P. Queirós, Joel, Dinis, Torres, P. Oliveira). Source specs are in
+championship (pilots: Emídio, P. Queirós, Joel, Dinis, Torres, P. Oliveira, André Júlio). Source specs are in
 docs/rules.md (rules) and docs/layout.md (layout). Read both fully before coding.
 The full phased plan is in 00_inputs/IMPLEMENTATION_PLAN.md.
 
@@ -36,8 +36,8 @@ Stack and constraints:
 
 Scoring (single source of truth: `src/lib/scoring.ts`, documented in docs/rules.md §5/§7):
 
-- Each GP awards average-time points 2×N…2 (6 pilots: 12/10/8/6/4/2) plus best-lap points N…1
-  for every pilot (6 pilots: 6/5/4/3/2/1), N = registered pilots. Last place still scores;
+- Each GP awards average-time points 2×N…2 (7 pilots: 14/12/10/8/6/4/2) plus best-lap points N…1
+  for every pilot (7 pilots: 7/6/5/4/3/2/1), N = registered pilots. Last place still scores;
   absence = 0. Applies retroactively from GP1 (changed 2026-11 from 10/8/…/0 + 5/4/…/0).
 - Equal best laps share the higher points and the next pilot skips a place (6, 6, 4).
 - Absent pilots score 0; attendees take the top values of both tables (compact mode,

@@ -54,7 +54,7 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
 
 ### 3B. Classificação Geral
 
-- Cabeçalho com ícone de bandeira xadrez, título "Classificação Geral" e indicação "N Pilotos" (calculado a partir de `src/data/pilots.json`; hoje 6).
+- Cabeçalho com ícone de bandeira xadrez, título "Classificação Geral" e indicação "N Pilotos" (calculado a partir de `src/data/pilots.json`; hoje 7).
 - Tabela com as colunas Pos, Piloto (avatar colorido + nome), Pontos Totais, Pts média (tempo
   médio), Pts volta (melhor volta) e GP1 a GP7.
 - Cada célula de GP mostra os pontos desse GP e a decomposição "média + volta" (ex.: "10 + 2"):
@@ -63,7 +63,7 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
   - marcador "VR" quando o piloto fez a volta mais rápida do GP.
 - O líder tem o badge "Líder" e o total em amarelo. Antes do primeiro GP aparece
   "A temporada ainda não começou".
-- Nota de rodapé com as duas tabelas de pontos (hoje tempo médio 12/10/8/6/4/2 + melhor volta 6/5/4/3/2/1).
+- Nota de rodapé com as duas tabelas de pontos (hoje tempo médio 14/12/10/8/6/4/2 + melhor volta 7/6/5/4/3/2/1).
 - Painel recolhível "Critérios de desempate".
 
 ### 3C. Calendário
@@ -75,7 +75,7 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
 
 ### 3D. Pilotos
 
-- Um cartão por piloto (hoje 6): avatar circular (iniciais na cor do piloto ou fotografia), nome,
+- Um cartão por piloto (hoje 7): avatar circular (iniciais na cor do piloto ou fotografia), nome,
   número (#1–#N) e estatísticas
   (pontos, vitórias, VR, faltas).
 - Grelha de 2 colunas em mobile/tablet e de 3 colunas em ecrãs grandes.
@@ -83,7 +83,7 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
 ### 3E. Regulamento
 
 - Caixa de resumo com a tabela de pontos por posição: tempo médio 2×N…2 e melhor volta N…1 com
-  N pilotos (hoje 12/10/8/6/4/2 e 6/5/4/3/2/1); falta = 0.
+  N pilotos (hoje 14/12/10/8/6/4/2 e 7/6/5/4/3/2/1); falta = 0.
 - Acordeão com o regulamento completo: formato, grelha de partida, faltas, desempates, conduta e transparência (ver
   `docs/rules.md`).
 

@@ -25,6 +25,7 @@ test.describe('production season', () => {
       /P\. Oliveira/,
       /P\. Queirós/,
       /Joel/,
+      /André Júlio/,
     ]);
     await expect(rows.locator('td:first-child')).toHaveText([
       /^\s*1\D/,
@@ -33,17 +34,18 @@ test.describe('production season', () => {
       /^\s*4\D/,
       /^\s*5\D/,
       /^\s*5\D/,
+      /^\s*7\D/,
     ]);
     await expect(rows.first()).toContainText('Líder');
     const emidio = rows.first().locator('td');
-    await expect(emidio.nth(1)).toHaveText('18');
-    await expect(emidio.nth(2)).toHaveText('12');
-    await expect(emidio.nth(3)).toHaveText('6');
+    await expect(emidio.nth(1)).toHaveText('21');
+    await expect(emidio.nth(2)).toHaveText('14');
+    await expect(emidio.nth(3)).toHaveText('7');
     await expect(emidio.nth(4)).toContainText('volta mais rápida do GP');
-    await expect(emidio.nth(4).getByTestId('gp-breakdown')).toContainText('12 + 6');
+    await expect(emidio.nth(4).getByTestId('gp-breakdown')).toContainText('14 + 7');
     const torres = page.locator('tr[data-pilot="torres"] td');
-    await expect(torres.nth(1)).toHaveText('12');
-    await expect(torres.nth(4).getByTestId('gp-breakdown')).toContainText('10 + 2');
+    await expect(torres.nth(1)).toHaveText('15');
+    await expect(torres.nth(4).getByTestId('gp-breakdown')).toContainText('12 + 3');
     await expect(page.locator('#classificacao tbody').getByText('Não realizado')).toHaveCount(
       6 * N,
     );

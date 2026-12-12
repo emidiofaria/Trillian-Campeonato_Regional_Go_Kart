@@ -2,7 +2,7 @@
   {
     "raceId": "gp1",
     "session": "23",
-    "pilotCount": 6,
+    "pilotCount": 7,
     "entries": [
       {
         "pilotId": "emidio",
@@ -69,6 +69,13 @@
         "topSpeed": 47.99,
         "lapStdDev": 4.993,
         "lapSpread": 15.195
+      },
+      {
+        "pilotId": "andre-julio",
+        "attended": false,
+        "avgLapTime": null,
+        "bestLap": null,
+        "secondBestLap": null
       }
     ]
   }
