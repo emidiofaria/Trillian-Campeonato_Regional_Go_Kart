@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StructuredData from '../components/StructuredData.astro';
-import Hero from '../components/sections/Hero.astro';
 import NextGp from '../components/sections/NextGp.astro';
 import Standings from '../components/sections/Standings.astro';
 import GpResults from '../components/sections/GpResults.astro';
@@ -14,11 +13,10 @@ import Rules from '../components/sections/Rules.astro';
 <BaseLayout>
   <StructuredData slot="head" />
   <NextGp />
-  <Hero />
   <Standings />
+  <Sponsor />
   <GpResults />
   <Calendar />
   <Pilots />
-  <Sponsor />
   <Rules />
 </BaseLayout>

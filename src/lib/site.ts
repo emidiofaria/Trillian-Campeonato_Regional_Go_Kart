@@ -8,10 +8,10 @@ export const SPONSOR = {
 
 export const NAV_ITEMS = [
   { id: 'classificacao', label: 'Classificação' },
+  { id: 'patrocinador', label: 'Patrocinador' },
   { id: 'resultados', label: 'Resultados' },
   { id: 'calendario', label: 'Calendário' },
   { id: 'pilotos', label: 'Pilotos' },
-  { id: 'patrocinador', label: 'Patrocinador' },
   { id: 'regulamento', label: 'Regulamento' },
 ] as const;
 

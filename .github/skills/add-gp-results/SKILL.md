@@ -19,7 +19,7 @@ Work from the repository root. Never `git push`.
 
 ## How the site adapts (don't edit these by hand)
 
-- **Standings, calendar, pilot stats, hero leader chip** are computed from `src/data/results.json`
+- **Standings, calendar, pilot stats** are computed from `src/data/results.json`
   by `src/lib/scoring.ts`. Never hardcode results in components.
 - **Points are recomputed, not copied.** Each GP scores average-time points (2×N…2; 6 pilots:
   12/10/8/6/4/2) plus best-lap points for every attendee (N…1). The CLI checks only the
@@ -126,9 +126,8 @@ npm run build          # rebuild production dist afterwards
   and the dev server doesn't serve `404.html` or the sitemap.
 - A few e2e specs pin production values (e.g. the GP1 checks in `tests/e2e/sections.spec.ts` and
   `standings.spec.ts`, including the "Pts média"/"Pts volta" totals and the `10 + 2` breakdowns,
-  the next-GP banner, start grid and GP2/GP6 calendar checks in `sections.spec.ts`,
-  and the leader in `hero.spec.ts`). If a new GP changes them (another leader, totals, shared
-  positions, `#calendario details` count), update those expectations to the new computed values and
+  and the next-GP banner, start grid and GP2/GP6 calendar checks in `sections.spec.ts`). If a new
+  GP changes them (another leader, totals, shared positions, `#calendario details` count), update those expectations to the new computed values and
   say so in the report. Don't change the scoring code or the unit-test fixtures.
 
 ### 5. Report

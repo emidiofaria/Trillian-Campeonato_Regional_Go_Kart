@@ -3,7 +3,7 @@ import Section from '../ui/Section.astro';
 import Badge from '../ui/Badge.astro';
 import Icon from '../icons/Icon.astro';
 import PilotAvatar from '../PilotAvatar.astro';
-import { championship, pilotById, season, sortedRaces } from '../../lib/data';
+import { championship, nextRace, pilotById, season, sortedRaces } from '../../lib/data';
 import { currentPointsTable } from '../../lib/scoring';
 
 const { standings, completedRaces } = championship;
@@ -11,9 +11,21 @@ const { positionPoints: POSITION_POINTS, lapPoints: LAP_POINTS } = currentPoints
   season.pilots,
 );
 const started = completedRaces > 0;
+const raceById = new Map(sortedRaces.map((r) => [r.id, r]));
+const shortCircuit = (circuit: string) => circuit.replace(/^Kartódromo\s+/, '');
+const roundsLabel = (rounds: number[]) =>
+  rounds.length > 1 && rounds.at(-1)! - rounds[0] === rounds.length - 1
+    ? `GP${rounds[0]}–GP${rounds.at(-1)}`
+    : rounds.map((r) => `GP${r}`).join(', ');
 ---
 
-<Section id="classificacao" eyebrow="Kart Cup 2026" title="Classificação Geral">
+<!-- The next-GP banner owns the page h1; once the season ends, the standings take it. -->
+<Section
+  id="classificacao"
+  eyebrow="Kart Cup 2026"
+  title="Classificação Geral"
+  headingLevel={nextRace ? 'h2' : 'h1'}
+>
   <span slot="title-icon" class="mr-2 inline-block align-[-0.1em] text-brand-yellow">
     <Icon name="flag" size={30} />
   </span>
@@ -32,12 +44,105 @@ const started = completedRaces > 0;
     )
   }
 
-  <p class="mb-2 flex items-center gap-2 text-xs text-fg-muted md:hidden" aria-hidden="true">
-    Desliza para ver todos os GP <span class="scroll-hint-arrow">→</span>
-  </p>
+  <ol class="space-y-2 md:hidden" aria-label="Classificação geral" data-testid="standings-list">
+    {
+      standings.map((row) => {
+        const pilot = pilotById.get(row.pilotId)!;
+        const isLeader = started && row.position === 1;
+        const played = row.perGp.filter((c) => c.state !== 'not-run');
+        const pending = row.perGp
+          .filter((c) => c.state === 'not-run')
+          .map((c) => raceById.get(c.raceId)!.round);
+        return (
+          <li data-standing={pilot.id}>
+            <details
+              class:list={[
+                'standing-card group rounded-xl border border-border bg-surface',
+                isLeader && 'leader-card',
+              ]}
+            >
+              <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3">
+                <span class="tabular w-6 shrink-0 text-center font-display text-lg font-bold text-fg">
+                  {row.position}
+                  <span class="sr-only">.º</span>
+                </span>
+                <PilotAvatar pilot={pilot} />
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2">
+                    <span class="truncate font-semibold text-fg">{pilot.name}</span>
+                    {isLeader && <Badge variant="yellow">Líder</Badge>}
+                  </span>
+                  <span class="block text-xs text-fg-muted">
+                    média {row.positionTotal} · volta {row.lapTotal}
+                  </span>
+                </span>
+                <span
+                  class:list={[
+                    'tabular font-display text-2xl font-bold',
+                    isLeader ? 'text-brand-yellow' : 'text-fg',
+                  ]}
+                >
+                  {row.total}
+                  <span class="sr-only">pontos</span>
+                </span>
+                <span class="chevron text-fg-muted" aria-hidden="true">
+                  ▾
+                </span>
+              </summary>
+              <ul
+                class="space-y-2 border-t border-border px-3 py-3 text-sm"
+                data-testid="standing-gps"
+              >
+                {played.map((cell) => {
+                  const race = raceById.get(cell.raceId)!;
+                  return (
+                    <li class="flex items-center justify-between gap-3">
+                      <span class="min-w-0 truncate text-fg-muted">
+                        <span class="font-semibold text-fg">GP{race.round}</span> ·{' '}
+                        {shortCircuit(race.circuit)}
+                      </span>
+                      {cell.state === 'absent' && (
+                        <span class="cell-absent" title="Falta">
+                          <span aria-hidden="true">F</span>
+                          <span class="sr-only">Falta, 0 pontos</span>
+                        </span>
+                      )}
+                      {cell.state === 'scored' && (
+                        <span class="tabular inline-flex shrink-0 items-center gap-2">
+                          {cell.fastestLap && (
+                            <span class="vr-marker" title="Volta mais rápida do GP">
+                              <span aria-hidden="true">VR</span>
+                              <span class="sr-only">(volta mais rápida)</span>
+                            </span>
+                          )}
+                          <span class="font-semibold text-fg">{cell.points}</span>
+                          <span class="text-xs text-fg-muted" data-testid="gp-breakdown-mobile">
+                            <span aria-hidden="true">
+                              ({cell.positionPoints} + {cell.lapPoints})
+                            </span>
+                            <span class="sr-only">
+                              pontos: {cell.positionPoints} do tempo médio e {cell.lapPoints} da
+                              melhor volta
+                            </span>
+                          </span>
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+                {pending.length > 0 && (
+                  <li class="text-fg-muted">{roundsLabel(pending)} por realizar</li>
+                )}
+              </ul>
+            </details>
+          </li>
+        );
+      })
+    }
+  </ol>
 
   <div
-    class="standings-scroll relative overflow-x-auto rounded-xl border border-border bg-surface"
+    class="standings-scroll relative hidden overflow-x-auto rounded-xl border border-border bg-surface md:block"
     role="region"
     aria-labelledby="standings-caption"
     tabindex="0"
@@ -246,15 +351,19 @@ const started = completedRaces > 0;
   .standings-scroll:focus-visible {
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-hint-arrow {
-      display: inline-block;
-      animation: nudge 1.6s ease-in-out infinite;
-    }
+  .standing-card summary::-webkit-details-marker {
+    display: none;
   }
-  @keyframes nudge {
-    50% {
-      transform: translateX(4px);
+  .leader-card {
+    background-color: #1c1d17;
+    box-shadow: inset 3px 0 0 var(--brand-yellow);
+  }
+  .standing-card[open] .chevron {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chevron {
+      transition: transform 150ms ease;
     }
   }
 </style>

@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 
 const SECTIONS = [
   'classificacao',
+  'patrocinador',
   'resultados',
   'calendario',
   'pilotos',
-  'patrocinador',
   'regulamento',
 ];
 
@@ -103,7 +103,7 @@ test.describe('mobile (360px)', () => {
 test.describe('reduced motion', () => {
   test('speed-line animation is disabled', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('./');
+    await page.goto('./404.html');
     const anim = await page
       .locator('.speed-lines')
       .first()
