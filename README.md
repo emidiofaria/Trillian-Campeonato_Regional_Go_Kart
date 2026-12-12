@@ -92,7 +92,9 @@ npm run import-gp -- --race gp2 --date 2026-06-20 --yes report.md       # write
 - The points are recomputed from the times. Only the average-time **order** is checked: ranking
   the report's Championship totals (minus the legacy fastest-lap bonus N−1 when the `FL` column is
   set) must not contradict the order given by the times (ties allowed); a report whose totals
-  already match the site's totals is also accepted. On a mismatch nothing is written.
+  already match the site's totals is also accepted. When `FL` has a value for every pilot, it is
+  read as the best-lap points and each value must equal the computed one. On a mismatch nothing
+  is written.
 - Options: `--timesheet URL`, and `--replace` to overwrite a GP that already has results.
 - It writes `src/data/results.json`, `src/data/races.json` and archives the raw report in
   `docs/results/<gpN>.md`.

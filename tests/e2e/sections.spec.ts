@@ -24,7 +24,7 @@ test('calendar lists the 7 official GPs with type badges and ids', async ({ page
   await expect(page.locator('#gp3')).toContainText('Outdoor');
   if (!FIXTURE) {
     await expect(page.locator('#gp2')).toContainText('Kartódromo Indoor de Matosinhos');
-    await expect(page.locator('#gp2')).toContainText('dezembro de 2026');
+    await expect(page.locator('#gp2')).toContainText('8 de dezembro de 2026');
     await expect(page.locator('#gp6')).toContainText('Kartódromo de Baltar');
   }
   await expect(page.locator('#calendario').getByText('Próximo GP')).toHaveCount(1);
@@ -68,18 +68,18 @@ test('next-GP banner is the first section and links to its calendar card', async
       /5\.º[\s\S]*Emídio/,
     ]);
   } else {
-    await expect(banner).toContainText('Kartódromo Indoor de Matosinhos');
-    await expect(banner).toContainText('Matosinhos');
-    await expect(banner).toContainText('Indoor');
-    await expect(banner).toContainText('dezembro de 2026 · dia a anunciar');
+    await expect(banner).toContainText('Rilhadas');
+    await expect(banner).toContainText('Fafe');
+    await expect(banner).toContainText('Outdoor');
+    await expect(banner).toContainText('Data a anunciar');
     await expect(banner.getByTestId('start-grid')).toContainText('Grelha de partida');
     await expect(banner.getByTestId('start-grid').locator('li')).toHaveText([
-      /1\.º[\s\S]*André Júlio/,
-      /2\.º[\s\S]*Joel/,
-      /3\.º[\s\S]*P\. Queirós/,
-      /4\.º[\s\S]*P\. Oliveira/,
-      /5\.º[\s\S]*Torres/,
-      /6\.º[\s\S]*Dinis/,
+      /1\.º[\s\S]*P\. Queirós/,
+      /2\.º[\s\S]*André Júlio/,
+      /3\.º[\s\S]*Joel/,
+      /4\.º[\s\S]*Dinis/,
+      /5\.º[\s\S]*P\. Oliveira/,
+      /6\.º[\s\S]*Torres/,
       /7\.º[\s\S]*Emídio/,
     ]);
     await expect(countdown).toHaveCount(0);
@@ -148,22 +148,61 @@ test('sponsor block has logo and external CTAs', async ({ page }) => {
 
 test.describe('production season', () => {
   test.skip(FIXTURE, 'production data only');
-  test('GP1 results in the calendar and pilot stats', async ({ page }) => {
+  test('GP1 and GP2 results in the calendar and pilot stats', async ({ page }) => {
     await page.goto('./');
-    await expect(page.locator('#calendario details')).toHaveCount(1);
+    await expect(page.locator('#calendario details')).toHaveCount(2);
     const gp1 = page.locator('#gp1');
     await expect(gp1).toContainText('Concluído');
     await gp1.locator('summary').click();
     await expect(gp1.locator('tbody tr')).toHaveCount(N);
     await expect(gp1.locator('tbody tr').nth(5)).toContainText('6.º');
     await expect(gp1.locator('tbody tr').last()).toContainText('Falta');
-    await expect(page.locator('[data-pilot="emidio"] dd')).toHaveText(['21', '1', '1', '0']);
+    const gp2 = page.locator('#gp2');
+    await expect(gp2).toContainText('Concluído');
+    await gp2.locator('summary').click();
+    await expect(gp2.locator('tbody tr')).toHaveCount(N);
+    await expect(gp2.locator('tbody tr').first()).toContainText('Torres');
+    await expect(page.locator('#gp3')).toContainText('Próximo GP');
+    await expect(page.locator('[data-pilot="emidio"] dd')).toHaveText(['36', '1', '1', '0']);
+    await expect(page.locator('[data-pilot="andre-julio"] dd')).toHaveText(['11', '0', '1', '1']);
   });
 
-  test('results section shows GP1 classification, highlights and rankings', async ({ page }) => {
+  test('results section shows GP2 by default, without top speed', async ({ page }) => {
     await page.goto('./');
     const section = page.locator('section#resultados');
-    await expect(section.getByRole('tab')).toHaveText([/GP1/]);
+    await expect(section.getByRole('tab')).toHaveText([/GP1/, /GP2/]);
+    await expect(section.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+    const panel = section.locator('#resultados-gp2');
+    await expect(panel).toBeVisible();
+    await expect(section.locator('#resultados-gp1')).toBeHidden();
+    await expect(panel.locator('h3').first()).toContainText(
+      'GP2 · Kartódromo Indoor de Matosinhos',
+    );
+    await expect(panel).toContainText('Sessão 19');
+    const highlights = panel.getByTestId('gp-highlights');
+    await expect(highlights.locator('dt')).toHaveText([
+      'Vencedor',
+      'Volta mais rápida',
+      'Mais consistente',
+    ]);
+    await expect(highlights).toContainText('André Júlio');
+    await expect(highlights).toContainText('σ 0.568 s');
+    await expect(panel).not.toContainText('km/h');
+
+    const rows = panel.locator('table tbody tr');
+    await expect(rows).toHaveCount(N);
+    await expect(rows.first()).toContainText('Torres');
+    await expect(rows.first().getByTestId('points-breakdown')).toContainText('14 + 4');
+    await expect(rows.nth(1).getByTestId('points-breakdown')).toContainText('12 + 6');
+    await expect(rows.nth(1)).toContainText('+0.033');
+    await expect(
+      panel.locator('section[aria-label="Ranking: Consistência"] li').first(),
+    ).toContainText('Dinis');
+  });
+
+  test('results section keeps GP1 classification, highlights and rankings', async ({ page }) => {
+    await page.goto('./#resultados-gp1');
+    const section = page.locator('section#resultados');
     const panel = section.locator('#resultados-gp1');
     await expect(panel).toBeVisible();
     await expect(panel.locator('h3').first()).toContainText('GP1 · Kartódromo Cabo do Mundo');
@@ -185,7 +224,7 @@ test.describe('production season', () => {
     await expect(rows.nth(1).getByTestId('points-breakdown')).toContainText('12 + 3');
     await expect(rows.nth(1)).toContainText('+0.259');
     await expect(
-      section.locator('section[aria-label="Ranking: Consistência"] li').first(),
+      panel.locator('section[aria-label="Ranking: Consistência"] li').first(),
     ).toContainText('Torres');
   });
 });
