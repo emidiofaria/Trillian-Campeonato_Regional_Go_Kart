@@ -4,9 +4,11 @@ interface Props {
   eyebrow?: string;
   title: string;
   class?: string;
+  headingLevel?: 'h1' | 'h2';
 }
 
-const { id, eyebrow, title, class: className = '' } = Astro.props;
+const { id, eyebrow, title, class: className = '', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const headingId = `${id}-titulo`;
 ---
 
@@ -21,10 +23,10 @@ const headingId = `${id}-titulo`;
         )
       }
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <h2 id={headingId} class="text-3xl font-bold text-fg sm:text-4xl">
+        <Heading id={headingId} class="text-3xl font-bold text-fg sm:text-4xl">
           <slot name="title-icon" />
           {title}
-        </h2>
+        </Heading>
         <slot name="header-aside" />
       </div>
     </header>

@@ -86,3 +86,43 @@ test.describe('fixture season', () => {
     await expect(page.getByTestId('season-not-started')).toHaveCount(0);
   });
 });
+
+test.describe('mobile (360px)', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('standings show as a compact list in the same order, expandable per GP', async ({
+    page,
+  }) => {
+    await page.goto('./');
+    await expect(page.locator('#classificacao table')).toBeHidden();
+    const list = page.getByTestId('standings-list');
+    await expect(list).toBeVisible();
+    const items = list.locator(':scope > li');
+    await expect(items).toHaveCount(N);
+
+    const tableOrder = await page
+      .locator('#classificacao tbody tr')
+      .evaluateAll((rows) => rows.map((r) => r.getAttribute('data-pilot')));
+    const listOrder = await items.evaluateAll((li) =>
+      li.map((l) => l.getAttribute('data-standing')),
+    );
+    expect(listOrder).toEqual(tableOrder);
+
+    const leader = items.first();
+    await expect(leader).toContainText('Líder');
+    const gps = leader.getByTestId('standing-gps');
+    await expect(gps).toBeHidden();
+    await leader.locator('summary').click();
+    await expect(gps).toBeVisible();
+    await expect(gps.locator('li').first()).toContainText('GP1');
+    if (!FIXTURE) {
+      await expect(leader).toContainText('36');
+      await expect(gps.getByTestId('gp-breakdown-mobile').first()).toContainText('14 + 7');
+      await expect(gps).toContainText('GP3–GP7 por realizar');
+    }
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  });
+});

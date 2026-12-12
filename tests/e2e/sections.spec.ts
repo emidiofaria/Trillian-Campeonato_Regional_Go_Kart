@@ -40,7 +40,7 @@ test('next-GP banner is the first section and links to its calendar card', async
       (s) => s.id || s.getAttribute('aria-labelledby'),
     ),
   );
-  expect(order.slice(0, 3)).toEqual(['proximo-gp', 'hero-titulo', 'classificacao']);
+  expect(order.slice(0, 3)).toEqual(['proximo-gp', 'classificacao', 'patrocinador']);
   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
 
   const photo = banner.locator('img');
@@ -71,7 +71,7 @@ test('next-GP banner is the first section and links to its calendar card', async
     await expect(banner).toContainText('Rilhadas');
     await expect(banner).toContainText('Fafe');
     await expect(banner).toContainText('Outdoor');
-    await expect(banner).toContainText('Data a anunciar');
+    await expect(banner).toContainText(/janeiro de 2027\s+· dia a\s+anunciar/);
     await expect(banner.getByTestId('start-grid')).toContainText('Grelha de partida');
     await expect(banner.getByTestId('start-grid').locator('li')).toHaveText([
       /1\.º[\s\S]*P\. Queirós/,

@@ -28,7 +28,8 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
 ### Barra de navegação (fixa no topo)
 
 - À esquerda, "Kart Cup 2026" com ícone de troféu.
-- Âncoras: **Classificação**, **Calendário**, **Pilotos**, **Patrocinador**, **Regulamento**.
+- Âncoras: **Classificação**, **Patrocinador**, **Resultados**, **Calendário**, **Pilotos**,
+  **Regulamento**.
 - Em mobile, as âncoras ficam num menu acessível que abre e fecha.
 - A secção visível no ecrã fica destacada na navegação.
 
@@ -39,23 +40,16 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
   partir do GP2; oculta antes do primeiro GP.
 - Botão "Ver no calendário".
 
-### 3A. Hero / Patrocinador
+### 3A. Hero / Patrocinador (removido)
 
-- Badge "Patrocinador Oficial".
-- Título: **"Melhora as tuas voltas com a Trillian Driving Coach"**.
-- Subtítulo: assistente oficial do campeonato, focado na análise de telemetria e na melhoria da
-  condução.
-- Botões: **"Download na Play Store"** (verde, principal) e **"Visitar Website"** (secundário).
-- Visual: o logótipo oficial da Trillian dentro de um anel decorativo em gradiente
-  (azul/verde/amarelo), com um brilho suave.
-- Por baixo: atalhos para o **próximo GP** e para o **líder atual** (o do líder fica oculto
-  enquanto não houver resultados).
-- Em mobile, os elementos ficam empilhados; em ecrãs grandes, ficam em duas colunas.
+- Já não existe hero: a seguir ao banner do próximo GP vem logo a Classificação Geral. O
+  patrocinador aparece na secção própria, a seguir à classificação.
+- Quando não há próximo GP (fim da temporada), o título "Classificação Geral" passa a ser o `h1`.
 
 ### 3B. Classificação Geral
 
 - Cabeçalho com ícone de bandeira xadrez, título "Classificação Geral" e indicação "N Pilotos" (calculado a partir de `src/data/pilots.json`; hoje 7).
-- Tabela com as colunas Pos, Piloto (avatar colorido + nome), Pontos Totais, Pts média (tempo
+- Em ecrãs ≥ 768px, tabela com as colunas Pos, Piloto (avatar colorido + nome), Pontos Totais, Pts média (tempo
   médio), Pts volta (melhor volta) e GP1 a GP7.
 - Cada célula de GP mostra os pontos desse GP e a decomposição "média + volta" (ex.: "10 + 2"):
   - "—" para GP ainda não realizado;
@@ -64,7 +58,16 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
 - O líder tem o badge "Líder" e o total em amarelo. Antes do primeiro GP aparece
   "A temporada ainda não começou".
 - Nota de rodapé com as duas tabelas de pontos (hoje tempo médio 14/12/10/8/6/4/2 + melhor volta 7/6/5/4/3/2/1).
+- Em mobile (< 768px), em vez da tabela, uma lista compacta: posição, avatar, nome, total e
+  "média X · volta Y". Tocar num piloto expande os pontos por GP (mesma decomposição, VR e falta);
+  os GP por realizar aparecem resumidos numa linha. Sem deslocamento horizontal.
 - Painel recolhível "Critérios de desempate".
+
+### Patrocinador
+
+- Bloco compacto (`#patrocinador`), logo a seguir à Classificação Geral, com o logótipo da
+  Trillian, uma descrição curta e os botões **"Obter no Google Play"** (verde) e
+  **"Visitar Website"** (secundário).
 
 ### 3C. Calendário
 
@@ -86,11 +89,6 @@ inspirado em telemetria, em modo escuro, profissional e sem exageros.
   N pilotos (hoje 14/12/10/8/6/4/2 e 7/6/5/4/3/2/1); falta = 0.
 - Acordeão com o regulamento completo: formato, grelha de partida, faltas, desempates, conduta e transparência (ver
   `docs/rules.md`).
-
-### Patrocinador
-
-- Bloco compacto (`#patrocinador`) com o logótipo da Trillian, uma descrição curta e os mesmos
-  botões do hero.
 
 ### Rodapé
 
