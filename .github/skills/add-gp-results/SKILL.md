@@ -26,7 +26,8 @@ Work from the repository root. Never `git push`.
   **average-time order** against the report's Championship table: ranking the reported totals
   (minus the legacy single fastest-lap bonus N−1 when the `FL` column is set) must not contradict
   the order given by the times (ties allowed); a report whose totals equal the site's totals is
-  also accepted. The report's point values themselves are ignored. Any difference (order,
+  also accepted. When `FL` has a value for every pilot (current format), it is read as best-lap
+  points (minus these instead of the legacy bonus), and each must equal the computed value. The report's point values themselves are ignored. Any difference (order,
   fastest-lap holder, a pilot with points but no times) stops the import, and nothing is written.
 - **Best-lap points** come from the `Fastest lap` table: k-th best lap → N−k+1 points (6 pilots:
   6/5/4/3/2/1). Equal best laps share the higher points and the next pilot skips a place (6, 6,

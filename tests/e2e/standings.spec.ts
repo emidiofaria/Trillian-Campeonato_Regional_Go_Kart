@@ -14,40 +14,44 @@ test('standings table is accessible and lists every pilot and 7 GPs', async ({ p
 test.describe('production season', () => {
   test.skip(FIXTURE, 'production data only');
 
-  test('GP1 is scored and the remaining GPs are not run', async ({ page }) => {
+  test('GP1 and GP2 are scored and the remaining GPs are not run', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByTestId('season-not-started')).toHaveCount(0);
     const rows = page.locator('#classificacao tbody tr');
     await expect(rows.locator('th[scope="row"]')).toHaveText([
       /Emídio/,
-      /Dinis/,
       /Torres/,
       /P\. Oliveira/,
-      /P\. Queirós/,
+      /Dinis/,
       /Joel/,
       /André Júlio/,
+      /P\. Queirós/,
     ]);
     await expect(rows.locator('td:first-child')).toHaveText([
       /^\s*1\D/,
       /^\s*2\D/,
-      /^\s*2\D/,
+      /^\s*3\D/,
       /^\s*4\D/,
       /^\s*5\D/,
-      /^\s*5\D/,
+      /^\s*6\D/,
       /^\s*7\D/,
     ]);
     await expect(rows.first()).toContainText('Líder');
     const emidio = rows.first().locator('td');
-    await expect(emidio.nth(1)).toHaveText('21');
-    await expect(emidio.nth(2)).toHaveText('14');
-    await expect(emidio.nth(3)).toHaveText('7');
+    await expect(emidio.nth(1)).toHaveText('36');
+    await expect(emidio.nth(2)).toHaveText('24');
+    await expect(emidio.nth(3)).toHaveText('12');
     await expect(emidio.nth(4)).toContainText('volta mais rápida do GP');
     await expect(emidio.nth(4).getByTestId('gp-breakdown')).toContainText('14 + 7');
     const torres = page.locator('tr[data-pilot="torres"] td');
-    await expect(torres.nth(1)).toHaveText('15');
+    await expect(torres.nth(1)).toHaveText('33');
     await expect(torres.nth(4).getByTestId('gp-breakdown')).toContainText('12 + 3');
+    await expect(torres.nth(5).getByTestId('gp-breakdown')).toContainText('14 + 4');
+    await expect(page.locator('tr[data-pilot="andre-julio"] td').nth(5)).toContainText(
+      'volta mais rápida do GP',
+    );
     await expect(page.locator('#classificacao tbody').getByText('Não realizado')).toHaveCount(
-      6 * N,
+      5 * N,
     );
   });
 });

@@ -7,6 +7,7 @@ import type { Pilot } from '../../src/lib/schemas';
 
 const pilots = prodPilots as Pilot[];
 const gp1Report = readFileSync(new URL('../../docs/results/gp1.md', import.meta.url), 'utf8');
+const gp2Report = readFileSync(new URL('../../docs/results/gp2.md', import.meta.url), 'utf8');
 
 describe('nameMatches', () => {
   it.each([
@@ -63,6 +64,18 @@ describe('importReport', () => {
     const wrong = gp1Report.replace('| 1 | Emidio | 15 | 1 | 15 |', '| 1 | Emidio | 12 | 1 | 12 |');
     expect(importReport(wrong, pilots).mismatches).toEqual([
       'Andre Torres: relatório à frente de Emidio no tempo médio, regulamento 2.º vs 1.º',
+    ]);
+  });
+
+  it('reads an FL value per pilot as best-lap points and checks each one', () => {
+    const gp = importReport(gp2Report, pilots);
+    expect(gp.mismatches).toEqual([]);
+    expect(gp.scored.fastestLapPilotIds).toEqual(['andre-julio']);
+
+    const wrong = gp2Report.replace('| 5 | Dinis | 10 | 2 | 10 |', '| 5 | Dinis | 10 | 3 | 10 |');
+    expect(wrong).not.toBe(gp2Report);
+    expect(importReport(wrong, pilots).mismatches).toEqual([
+      'Dinis: relatório 3 pts de melhor volta, regulamento 2',
     ]);
   });
 

@@ -125,8 +125,13 @@ export interface ParsedReport {
   session: string | null;
   /** Points per report name as printed in the championship table. */
   reportedPoints: Map<string, number>;
-  /** Report names flagged with the fastest lap in the championship table. */
+  /** Report names flagged with the fastest lap in the championship table (legacy `FL` format). */
   reportedFastestLap: string[];
+  /**
+   * Best-lap points per report name, when the `FL` column has a value for every pilot (current
+   * format) instead of flagging only the fastest-lap holder (legacy format).
+   */
+  reportedLapPoints: Map<string, number>;
   rows: Map<
     string,
     {
@@ -221,7 +226,8 @@ export function parseReport(md: string): ParsedReport {
   }
 
   const reportedPoints = new Map<string, number>();
-  const reportedFastestLap: string[] = [];
+  let reportedFastestLap: string[] = [];
+  const reportedLapPoints = new Map<string, number>();
   if (champ) {
     const total = col(champ, /^total|pontos/i);
     const fl = col(champ, /^fl$|^vr$/i);
@@ -230,8 +236,13 @@ export function parseReport(md: string): ParsedReport {
       if (total >= 0 && r[total] !== '') reportedPoints.set(name, num(r[total], 'Total'));
       if (fl >= 0 && r[fl] !== '' && r[fl] !== '0') reportedFastestLap.push(name);
     }
+    // Every pilot has an FL value: it is the best-lap points column, not a fastest-lap flag.
+    if (fl >= 0 && champ.rows.length > 1 && champ.rows.every((r) => r[fl] !== '')) {
+      for (const r of champ.rows) reportedLapPoints.set(r[pilotCol(champ)], num(r[fl], 'FL'));
+      reportedFastestLap = [];
+    }
   }
-  return { session, reportedPoints, reportedFastestLap, rows };
+  return { session, reportedPoints, reportedFastestLap, reportedLapPoints, rows };
 }
 
 export interface ImportedGp {
@@ -292,6 +303,8 @@ export function importReport(
   // Only the average-time order is checked: the points are always computed here. Reports in the
   // legacy format add a single fastest-lap bonus (N−1, flagged in the FL column) to the total, so
   // it is removed before ranking; reports whose totals already follow the rules are accepted.
+  // Reports with an FL value per pilot (best-lap points) have those removed instead, and each value
+  // must equal the computed best-lap points.
   const legacyBonus = pilots.length - 1;
   const reportedFlNames = new Set(report.reportedFastestLap);
   const mismatches: string[] = [];
@@ -309,7 +322,9 @@ export function importReport(
         position: e.position!,
         reported,
         totalPoints: e.totalPoints,
-        avgPoints: reported - (reportedFlNames.has(name) ? legacyBonus : 0),
+        avgPoints:
+          reported -
+          (report.reportedLapPoints.get(name) ?? (reportedFlNames.has(name) ? legacyBonus : 0)),
       };
     });
   if (!ranked.every((r) => r.reported === r.totalPoints)) {
@@ -324,6 +339,12 @@ export function importReport(
     const name = nameOf.get(e.pilotId);
     if (name && !e.attended && reportedOf(e))
       mismatches.push(`${name}: tem pontos no relatório mas falta o tempo médio ou a melhor volta`);
+  }
+  for (const e of scored.entries) {
+    const name = nameOf.get(e.pilotId);
+    const lap = name !== undefined ? report.reportedLapPoints.get(name) : undefined;
+    if (e.attended && lap !== undefined && lap !== e.lapPoints)
+      mismatches.push(`${name}: relatório ${lap} pts de melhor volta, regulamento ${e.lapPoints}`);
   }
   const reportedFl = report.reportedFastestLap
     .map((n) => matched.get(n))

@@ -78,5 +78,82 @@
         "secondBestLap": null
       }
     ]
+  },
+  {
+    "raceId": "gp2",
+    "session": "19",
+    "pilotCount": 7,
+    "entries": [
+      {
+        "pilotId": "emidio",
+        "attended": true,
+        "avgLapTime": 38.372,
+        "bestLap": 37.087,
+        "secondBestLap": null,
+        "kart": 19,
+        "lapStdDev": 0.851,
+        "lapSpread": 3.053
+      },
+      {
+        "pilotId": "p-queiros",
+        "attended": true,
+        "avgLapTime": 53.414,
+        "bestLap": 40.176,
+        "secondBestLap": null,
+        "kart": 2,
+        "lapStdDev": 17.507,
+        "lapSpread": 47.929
+      },
+      {
+        "pilotId": "joel",
+        "attended": true,
+        "avgLapTime": 39.733,
+        "bestLap": 37.872,
+        "secondBestLap": null,
+        "kart": 1,
+        "lapStdDev": 1.641,
+        "lapSpread": 4.762
+      },
+      {
+        "pilotId": "dinis",
+        "attended": true,
+        "avgLapTime": 38.75,
+        "bestLap": 38.209,
+        "secondBestLap": null,
+        "kart": 5,
+        "lapStdDev": 0.568,
+        "lapSpread": 1.617
+      },
+      {
+        "pilotId": "torres",
+        "attended": true,
+        "avgLapTime": 38.188,
+        "bestLap": 37.224,
+        "secondBestLap": null,
+        "kart": 15,
+        "lapStdDev": 0.956,
+        "lapSpread": 3.211
+      },
+      {
+        "pilotId": "p-oliveira",
+        "attended": true,
+        "avgLapTime": 38.221,
+        "bestLap": 36.87,
+        "secondBestLap": null,
+        "kart": 7,
+        "lapStdDev": 0.875,
+        "lapSpread": 2.936
+      },
+      {
+        "pilotId": "andre-julio",
+        "attended": true,
+        "avgLapTime": 41.757,
+        "bestLap": 36.86,
+        "secondBestLap": null,
+        "kart": 3,
+        "lapStdDev": 12.701,
+        "lapSpread": 47.071
+      }
+    ]
   }
 ]

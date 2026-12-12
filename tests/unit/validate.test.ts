@@ -12,19 +12,19 @@ const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
 describe('season validation', () => {
   // GP1 was rescored with the 7-pilot table when André Júlio joined (+3 each, rules §6).
-  it('production data is valid and GP1 scores with the 7-pilot table', () => {
+  it('production data is valid and GP1 + GP2 score with the 7-pilot table', () => {
     const season = validateSeason({ pilots: prodPilots, races, results });
     const totals = computeChampionship(season.pilots, season.races, season.results).standings.map(
       (r) => [r.pilotId, r.position, r.positionTotal, r.lapTotal, r.total],
     );
     expect(totals).toEqual([
-      ['emidio', 1, 14, 7, 21],
-      ['dinis', 2, 10, 5, 15],
-      ['torres', 2, 12, 3, 15],
-      ['p-oliveira', 4, 8, 6, 14],
-      ['p-queiros', 5, 6, 2, 8],
-      ['joel', 5, 4, 4, 8],
-      ['andre-julio', 7, 0, 0, 0],
+      ['emidio', 1, 24, 12, 36],
+      ['torres', 2, 26, 7, 33],
+      ['p-oliveira', 3, 20, 12, 32],
+      ['dinis', 4, 18, 7, 25],
+      ['joel', 5, 10, 7, 17],
+      ['andre-julio', 6, 4, 7, 11],
+      ['p-queiros', 7, 8, 3, 11],
     ]);
   });
 

@@ -15,7 +15,8 @@
     "type": "Indoor",
     "location": "Matosinhos",
     "month": "2026-12",
-    "status": "next"
+    "date": "2026-12-08",
+    "status": "completed"
   },
   {
     "id": "gp3",
@@ -23,7 +24,7 @@
     "circuit": "Rilhadas",
     "type": "Outdoor",
     "location": "Fafe",
-    "status": "scheduled"
+    "status": "next"
   },
   {
     "id": "gp4",

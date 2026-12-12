@@ -61,6 +61,6 @@ test('hero has no next-GP chip; leader chip depends on results', async ({ page }
   await page.goto('./');
   const hero = page.locator('section[aria-labelledby="hero-titulo"]');
   await expect(hero.getByText('Próximo GP')).toHaveCount(0);
-  // Emídio leads both the production season (after GP1) and the fixture.
+  // Emídio leads both the production season (after GP2) and the fixture.
   await expect(page.getByTestId('leader-chip')).toContainText('Emídio');
 });
