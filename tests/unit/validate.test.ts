@@ -11,18 +11,20 @@ import type { Race } from '../../src/lib/schemas';
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
 describe('season validation', () => {
-  it('production data is valid and GP1 scores as on the official timesheet', () => {
+  // GP1 was rescored with the 7-pilot table when André Júlio joined (+3 each, rules §6).
+  it('production data is valid and GP1 scores with the 7-pilot table', () => {
     const season = validateSeason({ pilots: prodPilots, races, results });
     const totals = computeChampionship(season.pilots, season.races, season.results).standings.map(
       (r) => [r.pilotId, r.position, r.positionTotal, r.lapTotal, r.total],
     );
     expect(totals).toEqual([
-      ['emidio', 1, 12, 6, 18],
-      ['dinis', 2, 8, 4, 12],
-      ['torres', 2, 10, 2, 12],
-      ['p-oliveira', 4, 6, 5, 11],
-      ['p-queiros', 5, 4, 1, 5],
-      ['joel', 5, 2, 3, 5],
+      ['emidio', 1, 14, 7, 21],
+      ['dinis', 2, 10, 5, 15],
+      ['torres', 2, 12, 3, 15],
+      ['p-oliveira', 4, 8, 6, 14],
+      ['p-queiros', 5, 6, 2, 8],
+      ['joel', 5, 4, 4, 8],
+      ['andre-julio', 7, 0, 0, 0],
     ]);
   });
 

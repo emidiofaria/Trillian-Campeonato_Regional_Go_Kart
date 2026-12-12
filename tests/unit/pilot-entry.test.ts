@@ -88,10 +88,12 @@ describe('addPilot', () => {
   it('mid-season: newcomer is absent in past GPs, which keep their points table', () => {
     const fivePilotGp = pilots.map((p, i) => at(p.id, 50 + i, 49 + i, 49.5 + i));
     const before = applyResult(emptySeason(), 'gp1', fivePilotGp);
+    before.results[0].session = '23';
     const { season, absentRaceIds } = addPilot(before, { name: 'Rui', color: '#2dd4bf' });
 
     expect(absentRaceIds).toEqual(['gp1']);
     expect(season.results[0].pilotCount).toBe(5);
+    expect(season.results[0].session).toBe('23');
     expect(season.results[0].entries.find((e) => e.pilotId === 'rui')).toMatchObject({
       attended: false,
     });

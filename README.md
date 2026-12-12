@@ -1,7 +1,7 @@
 # Trillian — Campeonato Regional Go Kart ( Kart Cup 2026/2027)
 
 Site estático oficial da **Kart Cup 2026**, um campeonato de karting de aluguer entre amigos
-(Emídio, P. Queirós, Joel, Dinis, Torres, P. Oliveira), com o apoio da **Trillian Driving Coach**.
+(Emídio, P. Queirós, Joel, Dinis, Torres, P. Oliveira, André Júlio), com o apoio da **Trillian Driving Coach**.
 
 Built with [Astro](https://astro.build) 4 + Tailwind CSS, deployed to GitHub Pages.
 
@@ -59,8 +59,8 @@ All championship data lives in `src/data/` and is validated with Zod at build ti
 | `src/data/results.json` | Per GP: `raceId`, `pilotCount` (pilots registered when it ran) + one entry per pilot `{ pilotId, attended, avgLapTime, bestLap, secondBestLap }`; optional `session`, and per entry optional `kart`, `topSpeed` (km/h), `lapStdDev`, `lapSpread` (s) shown in the "Resultados" section |
 
 Scoring (see `docs/rules.md`): sessions are ranked by average lap time (ties: best lap, then
-second-best lap) and score 2×N, …, 4, 2 for N pilots (today 6: 12/10/8/6/4/2); absence = 0;
-plus best-lap points N, …, 2, 1 for every attendee ranked by best lap (today 6/5/4/3/2/1;
+second-best lap) and score 2×N, …, 4, 2 for N pilots (today 7: 14/12/10/8/6/4/2); absence = 0;
+plus best-lap points N, …, 2, 1 for every attendee ranked by best lap (today 7/6/5/4/3/2/1;
 equal best laps share the higher points and the next pilot skips a place). Championship ties: more wins, then more VRs,
 then fewer absences. The next GP's start grid is the championship order inverted (leader last;
 `startGrid()`), shown in the next-GP banner from GP2 onwards.

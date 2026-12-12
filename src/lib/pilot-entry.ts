@@ -115,7 +115,7 @@ export function addPilot(season: Season, input: NewPilotInput): AddPilotOutcome 
   };
 
   const results: RaceResult[] = season.results.map((r) => ({
-    raceId: r.raceId,
+    ...r,
     pilotCount: sessionPilotCount(r),
     entries: [
       ...r.entries,

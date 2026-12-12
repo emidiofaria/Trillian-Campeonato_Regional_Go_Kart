@@ -74,12 +74,13 @@ test('next-GP banner is the first section and links to its calendar card', async
     await expect(banner).toContainText('dezembro de 2026 · dia a anunciar');
     await expect(banner.getByTestId('start-grid')).toContainText('Grelha de partida');
     await expect(banner.getByTestId('start-grid').locator('li')).toHaveText([
-      /1\.º[\s\S]*Joel/,
-      /2\.º[\s\S]*P\. Queirós/,
-      /3\.º[\s\S]*P\. Oliveira/,
-      /4\.º[\s\S]*Torres/,
-      /5\.º[\s\S]*Dinis/,
-      /6\.º[\s\S]*Emídio/,
+      /1\.º[\s\S]*André Júlio/,
+      /2\.º[\s\S]*Joel/,
+      /3\.º[\s\S]*P\. Queirós/,
+      /4\.º[\s\S]*P\. Oliveira/,
+      /5\.º[\s\S]*Torres/,
+      /6\.º[\s\S]*Dinis/,
+      /7\.º[\s\S]*Emídio/,
     ]);
     await expect(countdown).toHaveCount(0);
   }
@@ -154,8 +155,9 @@ test.describe('production season', () => {
     await expect(gp1).toContainText('Concluído');
     await gp1.locator('summary').click();
     await expect(gp1.locator('tbody tr')).toHaveCount(N);
-    await expect(gp1.locator('tbody tr').last()).toContainText('6.º');
-    await expect(page.locator('[data-pilot="emidio"] dd')).toHaveText(['18', '1', '1', '0']);
+    await expect(gp1.locator('tbody tr').nth(5)).toContainText('6.º');
+    await expect(gp1.locator('tbody tr').last()).toContainText('Falta');
+    await expect(page.locator('[data-pilot="emidio"] dd')).toHaveText(['21', '1', '1', '0']);
   });
 
   test('results section shows GP1 classification, highlights and rankings', async ({ page }) => {
@@ -179,8 +181,8 @@ test.describe('production season', () => {
     const rows = panel.locator('table tbody tr');
     await expect(rows).toHaveCount(N);
     await expect(rows.first()).toContainText('1:02.769');
-    await expect(rows.first().getByTestId('points-breakdown')).toContainText('12 + 6');
-    await expect(rows.nth(1).getByTestId('points-breakdown')).toContainText('10 + 2');
+    await expect(rows.first().getByTestId('points-breakdown')).toContainText('14 + 7');
+    await expect(rows.nth(1).getByTestId('points-breakdown')).toContainText('12 + 3');
     await expect(rows.nth(1)).toContainText('+0.259');
     await expect(
       section.locator('section[aria-label="Ranking: Consistência"] li').first(),
